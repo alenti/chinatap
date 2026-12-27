@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9341a">
+<title>ChinaTap · Privacy</title>
+<style>
+  :root { --red: #b02d08; --deep: #7a1a04; --cream: #ffeddc; --green: #2f5a47; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 500 clamp(19px, 1.5vw, 23px)/1.45 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #fff; background: var(--red); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-weight: 700; letter-spacing: -.02em; line-height: 1.02; text-wrap: balance; }
+  h1 { font-size: clamp(52px, 9.5vw, 148px); max-width: 9.5em; }
+  h2 { font-size: clamp(36px, 5vw, 72px); }
+  a { color: inherit; text-underline-offset: .18em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  header, section, footer { padding-inline: max(24px, 6vw); }
+  header { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 40vh; padding-block: 28px 7vh;
+    background: linear-gradient(transparent 30%, var(--red) 78%), url(plane.jpg) 50% 14% / cover; }
+  nav { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  nav div { display: flex; gap: 20px; }
+  button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 0; cursor: pointer; }
+  button[aria-pressed=true] { border-color: #fff; }
+  section { padding-block: clamp(56px, 8vw, 120px); display: grid; gap: 28px 6vw; }
+  section + section { border-top: 1px solid #ffffff3d; }
+  section > div { display: grid; gap: 18px; max-width: 34em; align-content: start; }
+  .nothing { background: var(--cream); color: var(--deep); border: 0; }
+  .nothing h2 { font-size: clamp(64px, 14vw, 220px); }
+  .made { border: 0; background: var(--green); }
+  .made::before { content: ""; aspect-ratio: 1; align-self: center; background: url(teapot.jpg) 50% / cover; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
+  dl { display: grid; gap: 26px; } dt { font-weight: 700; font-size: 1.35em; line-height: 1.2; } dd { margin: 4px 0 0; }
+  footer { padding-block: 40px 56px; background: var(--deep); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
+  html[lang=en] [data-l=ru], html[lang=ru] [data-l=en] { display: none; }
+  @media (min-width: 900px) { section { grid-template-columns: 1fr 1fr; } .nothing { grid-template-columns: 1fr; } .made::before { order: 1; } header { background-position: 50% 0, 50% 24%; } }
+  @media (max-width: 899px) { .made { padding-top: 24px; } .made::before { margin-inline: -24px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <span>ChinaTap</span>
+    <div><button data-set="en">English</button><button data-set="ru">Русский</button></div>
+  </nav>
+  <h1 data-l="en">Everything stays on your iPhone.</h1>
+  <h1 data-l="ru">Всё остаётся на вашем iPhone.</h1>
+</header>
+
+<main data-l="en">
+  <section>
+    <h2>You choose. Your iPhone translates.</h2>
+    <div>
+      <p>ChinaTap reads the screenshots, photos and text you give it. Reading and translation both happen on your iPhone.</p>
+      <p>Your pictures, text and translations are never sent to us or to anyone else.</p>
+    </div>
+  </section>
+  <section class="nothing">
+    <p>What we collect</p>
+    <h2>Nothing.</h2>
+    <p>No accounts. No ads. No analytics. No tracking. This applies to everyone, children included.</p>
+  </section>
+  <section>
+    <h2>What your iPhone keeps</h2>
+    <dl>
+      <div><dt>Your settings</dt><dd>The language and the way you like to see results.</dd></div>
+      <div><dt>The translator</dt><dd>The model that works without the internet.</dd></div>
+      <div><dt>The last translation</dt><dd>Only while the app is running.</dd></div>
+      <div><dt>A screenshot from the shortcut</dt><dd>Only until the app opens it.</dd></div>
+      <div><dt>Speed records</dt><dd>Times and counts of the last translations, with no pictures or text.</dd></div>
+      <div><dt>Delete the app</dt><dd>All of this goes with it. Pictures you saved to Photos stay there.</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Camera and Photos</h2>
+    <div>
+      <p>The camera opens when you tap Take Photo. The photo is translated and not saved.</p>
+      <p>From your gallery, the app gets only the picture you choose. It adds a picture only when you tap Save.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What comes from Apple</h2>
+    <div>
+      <p>The translator is downloaded once from Apple’s servers, like an app from the App Store. The ready shortcut opens from iCloud.</p>
+      <p>Your pictures and text take no part in this. Apple handles these downloads under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>.</p>
+    </div>
+  </section>
+  <section class="made" id="made-with">
+    <div>
+      <h2>Made with open work</h2>
+      <dl>
+        <div><dt><a href="https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit-GGUF">Hy-MT3-1.8B</a></dt><dd>Translates. By Tencent, made compact by AngelSlim and repacked by us for iPhone. Apache License 2.0.</dd></div>
+        <div><dt><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></dt><dd>Runs the translator on iPhone. By the ggml authors, with our changes for speed. MIT License.</dd></div>
+        <div><dt>Apple Vision</dt><dd>Reads the text in pictures. Part of iOS.</dd></div>
+      </dl>
+      <p>The full licenses are in the app: Settings › Licenses.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Questions</h2>
+    <div>
+      <p>Write to us <a href="https://github.com/alenti/chinatap/issues">on GitHub</a>. Messages there are public.</p>
+      <p>If this policy changes, the new text and date will appear on this page.</p>
+    </div>
+  </section>
+</main>
+
+<main data-l="ru">
+  <section>
+    <h2>Вы выбираете. iPhone переводит.</h2>
+    <div>
+      <p>ChinaTap читает снимки экрана, фото и текст, которые вы ему дали. Распознавание и перевод идут прямо на iPhone.</p>
+      <p>Ваши картинки, текст и переводы не отправляются ни нам, ни кому-либо ещё.</p>
+    </div>
+  </section>
+  <section class="nothing">
+    <p>Что мы собираем</p>
+    <h2>Ничего.</h2>
+    <p>Без аккаунтов, рекламы, аналитики и слежки. Это касается всех, в том числе детей.</p>
+  </section>
+  <section>
+    <h2>Что хранит iPhone</h2>
+    <dl>
+      <div><dt>Ваши настройки</dt><dd>Язык и то, как показывать перевод.</dd></div>
+      <div><dt>Переводчик</dt><dd>Модель, которая работает без интернета.</dd></div>
+      <div><dt>Последний перевод</dt><dd>Только пока приложение запущено.</dd></div>
+      <div><dt>Снимок из быстрой команды</dt><dd>Только пока приложение его не откроет.</dd></div>
+      <div><dt>Замеры скорости</dt><dd>Время и количество для последних переводов, без картинок и текста.</dd></div>
+      <div><dt>Удалите приложение</dt><dd>Всё это удалится вместе с ним. Картинки, которые вы сохранили в «Фото», останутся.</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Камера и фото</h2>
+    <div>
+      <p>Камера включается, когда вы нажимаете «Сделать фото». Снимок переводится и не сохраняется.</p>
+      <p>Из галереи приложение получает только ту картинку, которую вы выбрали. Добавляет картинку только по кнопке «Сохранить».</p>
+    </div>
+  </section>
+  <section>
+    <h2>Что приходит от Apple</h2>
+    <div>
+      <p>Переводчик скачивается один раз с серверов Apple, как приложение из App Store. Готовая команда открывается из iCloud.</p>
+      <p>Ваши картинки и текст в этом не участвуют. За эти загрузки отвечает Apple по <a href="https://www.apple.com/legal/privacy/">своей политике</a>.</p>
+    </div>
+  </section>
+  <section class="made">
+    <div>
+      <h2>На чём это сделано</h2>
+      <dl>
+        <div><dt><a href="https://huggingface.co/AngelSlim/Hy-MT3-1.8B-1.25bit-GGUF">Hy-MT3-1.8B</a></dt><dd>Переводит. Создана Tencent, сжата AngelSlim, для iPhone переупакована нами. Лицензия Apache 2.0.</dd></div>
+        <div><dt><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></dt><dd>Запускает переводчик на iPhone. Авторы ggml, с нашими изменениями для скорости. Лицензия MIT.</dd></div>
+        <div><dt>Apple Vision</dt><dd>Читает текст на картинках. Часть iOS.</dd></div>
+      </dl>
+      <p>Полные тексты лицензий в приложении: Настройки › Лицензии.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Вопросы</h2>
+    <div>
+      <p>Напишите нам <a href="https://github.com/alenti/chinatap/issues">на GitHub</a>. Сообщения там видны всем.</p>
+      <p>Если политика изменится, новый текст и дата появятся на этой странице.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span data-l="en">ChinaTap Screen Translator · Privacy Policy</span><span data-l="ru">ChinaTap Screen Translator · Политика конфиденциальности</span>
+  <span data-l="en">Effective December 26, 2026</span><span data-l="ru">Действует с 26 декабря 2026 года</span>
+</footer>
+
+<script>
+  const show = l => { document.documentElement.lang = l; document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l)); };
+  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { show(b.dataset.set); history.replaceState(null, '', '#' + b.dataset.set); });
+  show(['#ru', '#en'].includes(location.hash) ? location.hash.slice(1) : navigator.language.startsWith('ru') ? 'ru' : 'en');
+</script>
+</body>
+</html>
