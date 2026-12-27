@@ -170,7 +170,8 @@
 <script>
   const show = l => { document.documentElement.lang = l; document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l)); };
   document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { show(b.dataset.set); history.replaceState(null, '', '#' + b.dataset.set); });
-  show(['#ru', '#en'].includes(location.hash) ? location.hash.slice(1) : navigator.language.startsWith('ru') ? 'ru' : 'en');
+  const pick = () => show(['#ru', '#en'].includes(location.hash) ? location.hash.slice(1) : navigator.language.startsWith('ru') ? 'ru' : 'en');
+  addEventListener('hashchange', pick); pick();
 </script>
 </body>
 </html>
